@@ -9,7 +9,7 @@ import org.scalatest.{FunSpec, Matchers}
 import resource.managed
 
 class EntryReaderTest extends FunSpec with Matchers with TemporaryFiles {
-  private val now = Instant.now()
+  private val now = Instant.ofEpochMilli(Instant.now().toEpochMilli)
   private val entries = Seq(
     DirectoryEntry("/", "root", now),
     FileEntry("/root", "file.txt", Some("5dd39cab1c53c2c77cd352983f9641e1"), 20L, now),
