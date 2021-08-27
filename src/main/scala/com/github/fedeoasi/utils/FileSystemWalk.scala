@@ -50,7 +50,7 @@ class FileSystemWalk(directory: Path, existingEntryIndex: EntryIndex, populateMd
       done <- futureDone
     } yield (count, done)
 
-    val (count, _) = Await.result(overallFuture, 6.hours)
+    val (count, _) = Await.result(overallFuture, Duration.Inf)
     count
   }
 
