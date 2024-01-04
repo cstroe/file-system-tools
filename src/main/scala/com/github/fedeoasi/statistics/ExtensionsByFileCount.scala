@@ -15,7 +15,7 @@ object ExtensionsByFileCount extends CatalogConfigParsing with Logging {
   def groupByExtension(entries: Seq[FileSystemEntry]): Map[String, Seq[FileEntry]] = {
     val files = FileEntries(entries)
     val filesAndExtensions = files.collect { case f if f.extension.isDefined => (f, f.extension.get.toLowerCase) }
-    filesAndExtensions.groupBy(_._2).mapValues(_.map(_._1))
+    filesAndExtensions.groupBy(_._2).view.mapValues(_.map(_._1)).toMap
   }
 
   def groupByExtension(catalog: Path): Map[String, Seq[FileEntry]] = {
@@ -27,7 +27,7 @@ object ExtensionsByFileCount extends CatalogConfigParsing with Logging {
     val countsByExtension = filesByExtension.transform { (_, files) =>
       (files.size, files.map(_.md5).toSet.size)
     }.toSeq
-    new TopKFinder(countsByExtension).top(20)(Ordering.by(_._2._1)).map {
+    new TopKFinder(countsByExtension).top(k)(Ordering.by(_._2._1)).map {
       case (ext, (count, uniqueCount)) => TopExtensionsResult(ext, count, uniqueCount)
     }
   }
